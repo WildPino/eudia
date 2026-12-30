@@ -1,0 +1,386 @@
+/* Verde quando si scrive in greco, rosso in latino. */
+:root {
+  --greco: "Palatino Linotype", Palatino, "New Athena Unicode", "Times New Roman", serif;
+  --tasti: "Segoe UI", system-ui, sans-serif;
+
+  --sfondo: #fff;
+  --testo: #1b1d1c;
+  --tenue: #4d5650;
+  --avviso: #7c2d12;
+
+  --tinta: #1f5a43;
+  --accento: #1f5a43;
+  --velo: #eef3ef;
+  --linea: #cddad1;
+  --segno: #d3e4d9;
+}
+
+[data-scrittura="latino"] {
+  --tinta: #96281f;
+  --accento: #96281f;
+  --velo: #f8efed;
+  --linea: #e6d0cc;
+  --segno: #f1dad6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sfondo: #141816;
+    --testo: #e6ebe8;
+    --tenue: #a9b5ae;
+    --avviso: #f0a884;
+    --accento: #8fc7ab;
+    --velo: #1c2320;
+    --linea: #33403a;
+    --segno: #2a4338;
+  }
+
+  [data-scrittura="latino"] {
+    --tinta: #7f231b;
+    --accento: #eaa69d;
+    --velo: #261b19;
+    --linea: #4a332f;
+    --segno: #54302b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 16px/1.45 var(--greco);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:is(button, a, input):focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.larghezza {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: 28px;
+}
+
+/* Intestazione */
+
+header {
+  background: var(--tinta);
+  color: #fff;
+}
+
+header .larghezza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+h1 small {
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+.modo {
+  display: flex;
+  border: 1px solid #fff;
+}
+
+.modo button { padding: 5px 14px; }
+
+.modo button[aria-pressed="true"] {
+  background: #fff;
+  color: #1b1d1c;
+}
+
+.modo button:focus-visible { outline-color: #fff; }
+
+/* Testo e azioni */
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 40px;
+  align-items: start;
+  padding-block: 26px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  height: 340px;
+  min-height: 120px;
+  padding: 0 0 0 18px;
+  border: 0;
+  border-left: 3px solid var(--accento);
+  background: none;
+  color: inherit;
+  font: 27px/1.6 var(--greco);
+  resize: vertical;
+}
+
+textarea:focus { outline: none; }
+
+textarea::placeholder {
+  color: var(--tenue);
+  opacity: 1;
+}
+
+.con-tastiera textarea { height: 230px; }
+
+/* L'altezza è riservata: gli avvisi non devono spostare i pulsanti. */
+.note {
+  min-height: 48px;
+  padding: 12px 0 12px 21px;
+  color: var(--avviso);
+}
+
+.note p { margin: 0; }
+
+.note button {
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 21px;
+}
+
+.azioni button {
+  padding: 7px 14px;
+  border: 1px solid var(--accento);
+  color: var(--accento);
+}
+
+.azioni button:hover { background: var(--velo); }
+
+.azioni .principale {
+  min-width: 112px;
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: #fff;
+}
+
+.azioni .principale:hover { background: var(--tinta); }
+
+#cancella {
+  margin-left: auto;
+  border-color: transparent;
+}
+
+/* Tabella di segni e lettere */
+
+aside {
+  padding: 14px 20px 16px;
+  background: var(--velo);
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+h2:not(:first-child) { margin-top: 16px; }
+
+#segni button,
+#lettere button {
+  display: grid;
+  align-items: baseline;
+  width: 100%;
+  padding: 1px 4px;
+  text-align: left;
+}
+
+#segni button {
+  grid-template-columns: 30px 1fr 44px 24px;
+  border-top: 1px solid var(--linea);
+}
+
+#segni b { text-align: right; }
+
+#lettere {
+  columns: 2;
+  column-gap: 18px;
+}
+
+#lettere button {
+  grid-template-columns: 30px 26px 1fr;
+  break-inside: avoid;
+}
+
+aside b {
+  font-size: 21px;
+  font-weight: 400;
+}
+
+aside kbd {
+  color: var(--accento);
+  font: 600 15px var(--tasti);
+}
+
+aside .esempio {
+  color: var(--tenue);
+  font: 14px var(--tasti);
+}
+
+#lettere span { color: var(--tenue); font-size: 15px; }
+
+/* Tastiera: le file sono sfalsate come sui tasti veri. */
+
+#tastiera {
+  --passo: calc(100% / 13.75);
+  margin: 16px 0 0 21px;
+  padding: 10px;
+  background: var(--velo);
+}
+
+.fila { display: flex; }
+.fila:nth-child(2) { margin-left: calc(1.5 * 100% / 13.75); }
+.fila:nth-child(3) { margin-left: calc(1.75 * 100% / 13.75); }
+.fila:nth-child(2) { --passo: calc(100% / 12.25); }
+.fila:nth-child(3) { --passo: calc(100% / 12); }
+
+.tasto {
+  display: flex;
+  flex: 0 0 var(--passo);
+  height: 54px;
+  padding: 2px;
+}
+
+.tasto > * {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 16px;
+  border: 1px solid var(--linea);
+  background: var(--sfondo);
+  text-align: center;
+}
+
+.tasto > * + * { border-left: 0; }
+
+.tasto.largo > * { padding-bottom: 0; }
+.tasto.largo { flex-basis: calc(1.25 * var(--passo)); }
+
+.tasto b {
+  display: block;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.tasto kbd {
+  position: absolute;
+  inset: auto 0 2px;
+  color: var(--tenue);
+  font: 12px/1.2 var(--tasti);
+}
+
+.tasto.segno > * {
+  border-color: var(--accento);
+  background: var(--segno);
+}
+
+.tasto.segno kbd {
+  color: var(--accento);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tasto.vuoto > * { background: none; }
+
+.tasto [aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+[data-tasto]:hover,
+[data-tasto].premuto { background: var(--segno); }
+
+.tasto.segno [data-tasto]:hover,
+.tasto.segno [data-tasto].premuto {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.tasto.segno [data-tasto]:is(:hover, .premuto) kbd { color: #fff; }
+
+/* Opzioni */
+
+.opzioni {
+  padding: 18px 0 0 21px;
+  color: var(--tenue);
+}
+
+.opzioni label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  width: fit-content;
+  padding: 2px 0;
+  color: var(--testo);
+}
+
+.opzioni input { accent-color: var(--tinta); }
+
+.opzioni p {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+
+/* Piè di pagina */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  justify-content: space-between;
+  padding-block: 8px 24px;
+  color: var(--tenue);
+  font-size: 15px;
+}
+
+footer p { margin: 0; }
+footer a { color: var(--accento); }
+
+@media (max-width: 960px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  textarea { height: 240px; }
+}
+
+@media (max-width: 560px) {
+  .larghezza { padding-inline: 14px; }
+  .note, .azioni, .opzioni { padding-left: 0; }
+  #cancella { margin-left: 0; }
+  #tastiera { margin-left: 0; padding: 4px; }
+  .note { min-height: 94px; }
+  .tasto { padding: 1px; }
+  .tasto b { font-size: 17px; }
+  .tasto kbd, .tasto.segno kbd { font-size: 10px; }
+}

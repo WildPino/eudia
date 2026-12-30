@@ -116,7 +116,7 @@ Il testo prodotto è sempre in forma NFC, anche quando si copia un testo incolla
 
 ### 3.7 Controllo dei segni
 
-Sotto l'area di testo compare un elenco discreto, per esempio: *Da rivedere: λογος, manca l'accento*. Un clic porta alla parola. Se non c'è nulla da segnalare, l'elenco non compare. La parola che si sta scrivendo non viene segnalata.
+Sotto l'area di testo compare un elenco discreto, per esempio: *Da rivedere: λογος, manca l'accento*. Se ne vedono due alla volta, con il conto delle altre. Un clic porta alla parola. Se non c'è nulla da segnalare, l'elenco non compare. La parola che si sta scrivendo non viene segnalata.
 
 | Segnalazione | Regola |
 |---|---|
@@ -146,18 +146,18 @@ Con il cursore su una parola, "Cerca nel dizionario" apre Logeion in una nuova s
 
 ```
 +--------------------------------------------------------------+
-| Eudia  Tastiera per il greco antico        [ Greco | Latino ] |
+| Eudia  Tastiera per il greco antico       [ Greco | Latino ] |
 +--------------------------------------------------------------+
-| | μῆνιν ἄειδε θεὰ                    | Segni, dopo la lettera |
-| |                                    | /  acuto      a/   ά   |
-| |                                    | ...                    |
-|   Da rivedere: λογος, manca l'accento | Lettere                |
-|                                      | α a alfa    ξ c xi     |
-|   [Copia] [Dizionario] [Tastiera]    | ...                    |
-|                         [Cancella]   | Opzioni                |
-|   +--------------------------------+ | [ ] scambia gli spiriti|
-|   | tastiera disegnata, a richiesta | | [x] segnala i segni    |
-|   +--------------------------------+ |                        |
+| | μῆνιν ἄειδε θεὰ                   | Segni, dopo la lettera |
+| |                                   | /  acuto     a/   ά    |
+|   Da rivedere: λογος, manca l'accento | ...                  |
+|   [Copia] [Dizionario] [Tastiera]   | Lettere                |
+|                        [Cancella]   | α a alfa    ξ c xi     |
+|   +-------------------------------+ | β b beta    ο o omicron|
+|   | tastiera, a richiesta         | | ...                    |
+|   +-------------------------------+ |                        |
+|   [ ] scambia i tasti degli spiriti |                        |
+|   [x] segnala i segni mancanti      |                        |
 +--------------------------------------------------------------+
 ```
 

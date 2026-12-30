@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Scrivere in greco antico, con accenti e spiriti, da una normale tastiera italiana. Gratis, senza installare nulla.">
+  <title>Eudia, tastiera per il greco antico</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+  <script type="module" src="js/pagina.js"></script>
+</head>
+<body data-scrittura="greco">
+  <header>
+    <div class="larghezza">
+      <h1>Eudia <small>Tastiera per il greco antico</small></h1>
+      <div class="modo" role="group" aria-label="Scrivi in">
+        <button type="button" data-modo="greco" aria-pressed="true" title="Cambia con F2">Greco</button>
+        <button type="button" data-modo="latino" aria-pressed="false" title="Cambia con F2">Latino</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="larghezza">
+    <section>
+      <textarea id="testo" aria-label="Testo" placeholder="Scrivi qui: lo/gos diventa λόγος" spellcheck="false" autocomplete="off" autocapitalize="off" autofocus></textarea>
+
+      <div class="note">
+        <p id="avviso" role="status"></p>
+        <p id="segnalazioni"></p>
+      </div>
+
+      <div class="azioni">
+        <button type="button" id="copia" class="principale">Copia tutto</button>
+        <button type="button" id="cerca" title="Cerca su Logeion la parola in cui si trova il cursore">Cerca nel dizionario</button>
+        <button type="button" id="mostra-tastiera" aria-expanded="false" aria-controls="tastiera">Mostra tastiera</button>
+        <button type="button" id="cancella">Cancella tutto</button>
+      </div>
+
+      <div id="tastiera" hidden></div>
+
+      <div class="opzioni">
+        <label><input type="checkbox" id="scambia-spiriti"> Scambia i tasti dei due spiriti</label>
+        <label><input type="checkbox" id="segnala" checked> Segnala spiriti e accenti mancanti</label>
+        <p>La segnalazione non riconosce gli accenti sbagliati, solo quelli mancanti o fuori posto.</p>
+      </div>
+    </section>
+
+    <aside>
+      <h2>Segni, dopo la lettera</h2>
+      <div id="segni"></div>
+
+      <h2>Lettere</h2>
+      <div id="lettere"></div>
+    </aside>
+  </main>
+
+  <footer class="larghezza">
+    <p>Il testo resta in questo browser: solo la parola che cerchi viene inviata a Logeion. Su un computer condiviso, cancellalo prima di uscire.</p>
+    <p><a href="https://github.com/WildPino/eudia">Codice sorgente</a></p>
+  </footer>
+</body>
+</html>

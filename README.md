@@ -2,7 +2,11 @@
 
 Tastiera per scrivere in greco antico, con accenti e spiriti, da una normale tastiera italiana.
 
-La pagina è in costruzione. Per ora ci sono le regole di scrittura e le loro prove.
+**[Apri la tastiera](https://wildpino.github.io/eudia/)**
+
+Non serve installare nulla. Il testo resta nel browser, si può copiare con un clic e si ritrova alla visita successiva. La pagina segnala le parole a cui manca uno spirito o un accento e apre le parole nel dizionario Logeion.
+
+Su telefono la conversione mentre si digita non è ancora garantita: si può usare la tastiera disegnata nella pagina.
 
 ## Come si scrive
 
@@ -25,11 +29,17 @@ I segni si digitano dopo la lettera, in qualsiasi ordine:
 | `+` | dieresi | `i+` ϊ |
 | `:` | punto in alto | `:` · |
 
-Il sigma finale è automatico: `lo/gos` diventa λόγος.
+Il sigma finale è automatico: `lo/gos` diventa λόγος. F2 passa dal greco al latino e viceversa.
 
 ## Sviluppo
 
-HTML, CSS e JavaScript senza librerie né compilazione. Le prove richiedono Node 22 o successivo:
+HTML, CSS e JavaScript senza librerie né compilazione. Per aprire la pagina in locale serve un server qualsiasi, per esempio:
+
+```
+python -m http.server
+```
+
+Le prove richiedono Node 22 o successivo:
 
 ```
 node --test
