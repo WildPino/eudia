@@ -26,6 +26,9 @@ const GRUPPO_DEL_SEGNO = new Map(
 );
 
 const CON_SEGNI = 'αεηιουωρΑΕΗΙΟΥΩΡ';
+/** Un carattere che fa parte di una parola greca: lettera, o segno separato. */
+export const IN_PAROLA = /(?=\p{Script=Greek})\p{L}|\p{M}/u;
+
 const APOSTROFI = "'’ʼ᾽";
 const VIRGOLETTE_APERTE = "'‘";
 
@@ -150,9 +153,11 @@ function sigma(prima, dopo) {
 }
 
 /** Un apostrofo dopo la parola è elisione, se non chiude una virgoletta. */
-function eElisione(prima, carattere) {
+export function eElisione(prima, carattere) {
   if (carattere === '' || !APOSTROFI.includes(carattere)) return false;
-  const primaDellaParola = prima.replace(/[\p{Script=Greek}\p{M}]+$/u, '').at(-1);
+  let inizio = prima.length;
+  while (inizio > 0 && IN_PAROLA.test(prima[inizio - 1])) inizio--;
+  const primaDellaParola = prima[inizio - 1];
   return primaDellaParola === undefined || !VIRGOLETTE_APERTE.includes(primaDellaParola);
 }
 

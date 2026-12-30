@@ -27,7 +27,8 @@ Per copiare due parole ogni tanto le due pagine si equivalgono, e va bene così:
 ### Prima versione
 - Area di testo che converte mentre si digita.
 - Copia tutto, cancella tutto, passaggio tra greco e latino.
-- Schema dei tasti sempre visibile; un clic su un tasto inserisce il carattere.
+- Tabella di segni e lettere sempre visibile; un clic inserisce il carattere.
+- Tastiera disegnata, che si mostra o si nasconde con un pulsante.
 - Testo e preferenze salvati nel browser.
 - Controllo dei segni (sezione 3.7).
 - Apertura di una parola nel dizionario (sezione 3.8).
@@ -100,7 +101,7 @@ I due tasti degli spiriti si possono scambiare con un'opzione (decisione 1).
 
 ### 3.5 Unicode
 
-Il testo prodotto è sempre in forma NFC, la più compatibile con ricerche, dizionari e programmi di scrittura: ά è U+03AC, non U+1F71 come nella vecchia tastiera.
+Il testo prodotto è sempre in forma NFC, anche quando si copia un testo incollato da altrove. È la forma più compatibile con ricerche, dizionari e programmi di scrittura: ά è U+03AC, non U+1F71 come nella vecchia tastiera.
 
 ### 3.6 Differenze volute dalla vecchia tastiera
 
@@ -123,45 +124,47 @@ Sotto l'area di testo compare un elenco discreto, per esempio: *Da rivedere: λ�
 | spirito fuori posto | spirito sulla prima vocale di un dittongo invece che sulla seconda |
 | manca l'accento | parola senza accento che non è proclitica, enclitica o elisa |
 
+Non si controllano le parole tutte maiuscole, le lettere isolate e i numerali greci (ιβʹ).
+
 Prova su testi corretti dell'archivio Perseus, dove ogni segnalazione è in pratica un falso allarme:
 
 | Testo | Parole | Segnalate |
 |---|---|---|
 | Platone, *Apologia* | 8.750 | 3 |
-| Omero, *Iliade* | 111.895 | 55 |
+| Omero, *Iliade* | 111.895 | 4 |
 | Senofonte, *Anabasi* | 57.174 | 3 |
 
-In media un falso allarme ogni 2.900 parole circa. Quasi tutti quelli omerici sono enclitiche rare, da aggiungere all'elenco. Togliendo l'accento alle parole di quei testi, la mancanza viene riconosciuta nel 90-96% dei casi; il resto sono parole che possono davvero starne senza.
+In tutto dieci segnalazioni su quasi 178.000 parole, dopo aver aggiunto all'elenco alcune enclitiche omeriche emerse dalla prova stessa. Togliendo l'accento alle parole di quei testi, la mancanza viene riconosciuta nel 90-96% dei casi; il resto sono parole che possono davvero starne senza.
 
 **Limiti, da dire anche nella pagina.** Non riconosce uno spirito sbagliato (dolce invece di aspro), un accento sulla sillaba sbagliata o del tipo sbagliato, né un errore nelle lettere. Nessuna segnalazione non significa quindi "testo corretto". Il controllo si può spegnere, per esempio per testi eolici o epigrafici.
 
 ### 3.8 Dizionario
 
-Con il cursore su una parola, "Cerca nel dizionario" apre Logeion in una nuova scheda. Funziona anche con forme flesse: in prova, λόγον ha aperto la voce λόγος. È un semplice collegamento: se Logeion cambiasse indirizzo, il resto continuerebbe a funzionare.
+Con il cursore su una parola, "Cerca nel dizionario" apre Logeion in una nuova scheda. Funziona anche con forme flesse: in prova, λόγον ha aperto la voce λόγος. L'accento grave diventa acuto (θεὰ si cerca come θεά), perché così sono scritte le voci. È un semplice collegamento: se Logeion cambiasse indirizzo, il resto continuerebbe a funzionare.
 
 ## 4. La pagina
 
 ```
-+--------------------------------------------------+
-| Nome                         [ Greco | Latino ]  |
-|                                                  |
-| +----------------------------------------------+ |
-| | μῆνιν ἄειδε θεὰ                              | |
-| |                                              | |
-| +----------------------------------------------+ |
-| [ Copia tutto ]  [ Cerca nel dizionario ]        |
-|                                [ Cancella tutto ]|
-| Da rivedere: λογος, manca l'accento              |
-|                                                  |
-| α  β  γ  δ  ε  ζ  η  θ  ι  κ  λ  μ  ν            |
-| a  b  g  d  e  z  h  q  i  k  l  m  n   ...      |
-|                                                  |
-| acuto /   grave \   circonflesso =   dolce < ... |
-|                                                  |
-| Esempi · Codice sorgente                         |
-+--------------------------------------------------+
++--------------------------------------------------------------+
+| Eudia  Tastiera per il greco antico        [ Greco | Latino ] |
++--------------------------------------------------------------+
+| | μῆνιν ἄειδε θεὰ                    | Segni, dopo la lettera |
+| |                                    | /  acuto      a/   ά   |
+| |                                    | ...                    |
+|   Da rivedere: λογος, manca l'accento | Lettere                |
+|                                      | α a alfa    ξ c xi     |
+|   [Copia] [Dizionario] [Tastiera]    | ...                    |
+|                         [Cancella]   | Opzioni                |
+|   +--------------------------------+ | [ ] scambia gli spiriti|
+|   | tastiera disegnata, a richiesta | | [x] segnala i segni    |
+|   +--------------------------------+ |                        |
++--------------------------------------------------------------+
 ```
 
+- **Colori.** Verde quando si scrive in greco, rosso in latino, come i volumi della collana Loeb: si capisce subito in che modalità si è.
+- **Tastiera disegnata.** Mostra dove stanno lettere e segni su una tastiera italiana. All'inizio è nascosta; la scelta viene ricordata. Il tasto ⇧ serve a inserire una maiuscola con il mouse.
+- **Clic.** Tabella e tastiera inseriscono sempre greco, anche in modalità latina.
+- **Niente salti.** Gli avvisi hanno uno spazio riservato: ciò che si sta per cliccare non deve spostarsi.
 - All'apertura il cursore è già nell'area di testo.
 - "Copia tutto" conferma l'avvenuta copia. "Cancella tutto" si può annullare con Ctrl+Z.
 - Caratteri: si usano quelli del sistema con greco politonico (Palatino Linotype, Times New Roman e simili), senza scaricarne.
@@ -177,7 +180,9 @@ index.html          struttura della pagina
 stile.css           aspetto
 js/greco.js         regole di scrittura (3.1-3.6), senza nulla che riguardi la pagina
 js/controllo.js     controllo dei segni (3.7), anch'esso indipendente dalla pagina
+js/schema.js        disegno della tabella e della tastiera
 js/pagina.js        eventi, pulsanti, salvataggio
+favicon.svg         icona
 test/               prove delle regole e del controllo
 docs/progetto.md    questo documento
 README.md           uso, sviluppo, licenza
@@ -231,3 +236,4 @@ Prove a mano prima di pubblicare: Chrome, Firefox, Edge e Safari; annulla; copia
 | 6 | Indirizzo | quello gratuito di GitHub Pages; un dominio proprio solo se il progetto prende piede |
 | 7 | Il controllo dei segni è acceso all'inizio? | sì, perché è discreto; da confermare nella prova d'uso |
 | 8 | Quale tasto passa da greco a latino? | F2, da provare su Windows e Mac |
+| 9 | Aspetto della pagina | testo e tabella affiancati, con tastiera a scomparsa |
